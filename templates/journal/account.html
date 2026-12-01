@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page narrow">
+  <header class="page-head"><h1>Личный кабинет</h1><p>{{ user.username }} · {% if staff %}Сотрудник фермы{% else %}Посетитель{% endif %}</p></header>
+  <div class="account-actions">
+    {% if perms.journal.change_article %}<a href="{% url 'admin:journal_article_changelist' %}">Управление материалами</a>{% endif %}
+    {% if perms.journal.register_visitors %}<a href="{% url 'register_visitor' %}">Создать кабинет посетителя</a>{% endif %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Выйти из кабинета</button></form>
+  </div>
+  <h2>{% if staff %}Обращения посетителей{% else %}Мои обращения{% endif %}</h2>
+  {% for item in threads %}<div class="result"><small>{{ item.created|date:"d.m.Y H:i" }} · {{ item.owner.username }}</small><h3><a href="{% url 'conversation' item.pk %}">{{ item.subject }}</a></h3></div>
+  {% empty %}<p>Здесь появятся ваши обращения и ответы сотрудников.</p>{% endfor %}
+  <h2 id="write">Новое обращение</h2>
+  <form method="post" class="form-card">{% csrf_token %}{{ form.as_div }}<button class="button">Отправить сообщение</button></form>
+</section>
+{% endblock %}

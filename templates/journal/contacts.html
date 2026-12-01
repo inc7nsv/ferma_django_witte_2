@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page narrow">
+  <a class="back" href="{% url 'home' %}">← Главная</a>
+  <header class="page-head"><h1>Контакты</h1><p>Спросите о наличии продуктов или согласуйте прогулку с сотрудником фермы.</p></header>
+  <dl class="facts">{% for label, value in details %}
+    <dt>{{ label }}</dt><dd>{{ value }}</dd>
+  {% endfor %}</dl>
+  <a class="button" href="{% url 'account' %}#write">Написать на ферму</a>
+  <p class="note">«Луговое» — вымышленное хозяйство. Адрес, часы работы, цены и события приведены для учебного проекта.</p>
+</section>
+{% endblock %}

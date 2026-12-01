@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker"><span class="rule"></span> Семейная ферма</p>
+    <h1>В гости<br><em>на ферму</em></h1>
+    <p class="lead">В «Луговом» растут овощи и яблони. Приезжайте за сезонным урожаем или пройдитесь по хозяйству вместе с огородником.</p>
+    <div class="actions"><a class="button" href="{% url 'section' 'produce' %}">Наша продукция <span aria-hidden="true">↗︎</span></a><a class="text-link" href="{% url 'section' 'visits' %}">Выбрать экскурсию</a></div>
+  </div>
+  <figure class="hero-photo">
+    <img src="{% static 'journal/images/barn.jpg' %}" alt="Два красных амбара у края зелёного поля">
+    <figcaption>Вид на фермерский двор</figcaption>
+  </figure>
+</section>
+<section class="home-section" aria-labelledby="products">
+  <div class="section-head"><h2 id="products">Из нашей лавки</h2><a class="text-link" href="{% url 'section' 'produce' %}">Вся продукция <span aria-hidden="true">→</span></a></div>
+  <div class="cards">
+    {% for article in products %}<article class="card">
+      <a href="{{ article.get_absolute_url }}">
+        {% if article.image %}<img src="{% static 'journal/images/' %}{{ article.image }}.jpg" alt="" loading="lazy">{% endif %}
+        <h3>{{ article.title }} <span aria-hidden="true">↗︎</span></h3>
+      </a>
+      <p>{{ article.summary }}</p>
+    </article>{% empty %}<p>Материалы готовятся к публикации.</p>{% endfor %}
+  </div>
+</section>
+<section class="home-section" aria-labelledby="news">
+  <div class="section-head"><h2 id="news">Новости с полей</h2><a class="text-link" href="{% url 'section' 'news' %}">Все новости <span aria-hidden="true">→</span></a></div>
+  {% for article in news %}<div class="news-row"><time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|date:"d.m.Y" }}</time><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></div>{% endfor %}
+</section>
+<aside class="banner"><div><h2>Прогулки по хозяйству</h2><p>Где встречаемся, что увидим и сколько времени займёт маршрут.</p></div><a class="button" href="{% url 'section' 'visits' %}">Выбрать маршрут <span aria-hidden="true">→</span></a></aside>
+{% endblock %}

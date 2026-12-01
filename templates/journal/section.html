@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="page">
+  <a class="back" href="{% url 'home' %}">← Главная</a>
+  <header class="page-head"><h1>{{ title }}</h1><p>{{ intro }}</p></header>
+  {% for article in articles %}
+  <details class="story" id="{{ article.slug }}" {% if selected == article.slug %}open{% endif %}>
+    <summary>
+      {% if article.image %}<img src="{% static 'journal/images/' %}{{ article.image }}.jpg" alt="" loading="lazy">{% endif %}
+      <span class="story-info"><time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|date:"d.m.Y" }}</time><strong>{{ article.title }}</strong><span>{{ article.summary }}</span></span>
+      <span class="expand" aria-hidden="true"></span>
+    </summary>
+    <div class="article-body">{{ article.body|linebreaks }}
+      {% if current == 'produce' or current == 'visits' %}<a class="text-link" href="{% url 'account' %}#write">Задать вопрос сотруднику</a>{% endif %}
+    </div>
+  </details>
+  {% empty %}<p>В разделе пока нет опубликованных материалов.</p>{% endfor %}
+</section>
+{% endblock %}

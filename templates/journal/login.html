@@ -1,0 +1,6 @@
+{% extends "journal/form.html" %}
+{% block title %}Вход в кабинет{% endblock %}
+{% block heading %}Вход в кабинет{% endblock %}
+{% block button %}Войти{% endblock %}
+{% block next %}<input type="hidden" name="next" value="{{ next }}">{% endblock %}
+{% block after %}<p>Впервые на ферме? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>{% endblock %}

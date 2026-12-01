@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page narrow">
+  <a class="back" href="{% url 'home' %}">← Главная</a>
+  <header class="page-head"><h1>Поиск по сайту</h1></header>
+  <form method="get" role="search"><label for="q">Страница, продукт или тема статьи</label><div class="search-box"><input id="q" name="q" type="search" maxlength="120" value="{{ query }}" placeholder="Например, морковь"><button class="button">Найти</button></div></form>
+  {% if query %}<h2>Результаты поиска</h2>
+    {% for name, intro, url in results %}<article class="result"><h3><a href="{{ url }}">{{ name }}</a></h3><p>{{ intro|truncatewords:30 }}</p></article>
+    {% empty %}<p>По запросу «{{ query }}» ничего не найдено. Попробуйте другое слово или откройте <a href="{% url 'sitemap' %}">карту сайта</a>.</p>{% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

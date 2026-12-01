@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page narrow">
+  <a class="back" href="{% url 'account' %}">← В кабинет</a>
+  <header class="page-head"><h1>{{ thread.subject }}</h1></header>
+  {% for letter in letters %}<article class="message"><header><strong>{{ letter.author.username }}</strong> · {{ letter.created|date:"d.m.Y H:i" }}</header>{{ letter.text|linebreaks }}</article>{% endfor %}
+  <h2>Ответить</h2><form method="post" class="form-card">{% csrf_token %}{{ form.as_div }}<button class="button">Отправить ответ</button></form>
+</section>
+{% endblock %}

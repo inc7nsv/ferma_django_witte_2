@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title|default:"Главная" }}{% endblock %} · Ферма «Луговое»</title>
+  <link rel="stylesheet" href="{% static 'journal/site.css' %}">
+  <script src="{% static 'journal/theme.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="access-bar">
+  <div class="wrap"><button id="theme" type="button" aria-pressed="false" hidden><b aria-hidden="true">Аа</b> Версия для слабовидящих</button></div>
+</div>
+<header class="header">
+  <div class="wrap head-inner">
+    <a class="brand" href="{% url 'home' %}" aria-label="Ферма Луговое, главная"><span class="sprig" aria-hidden="true">❧</span>Луговое</a>
+    <nav class="main-nav" aria-label="Основное меню">
+      {% for key, item in sections.items %}
+        <a href="{% url 'section' key %}" {% if current == key %}aria-current="page"{% endif %}>{{ item.0 }}</a>
+      {% endfor %}
+      <a href="{% url 'contacts' %}">Контакты</a>
+    </nav>
+    <div class="tools">
+      <a class="search-link" href="{% url 'search' %}" aria-label="Поиск по сайту"><span class="glass" aria-hidden="true"></span></a>
+      <a class="account-link" href="{% url 'account' %}">Кабинет</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  {% if messages %}<ul class="notices" aria-live="polite">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="brand" href="{% url 'home' %}">Луговое</a><p>Учебная ферма · МУ им. С. Ю. Витте</p></div>
+    <nav aria-label="Сервисные ссылки"><a href="{% url 'sitemap' %}">Карта сайта</a> <a href="{% url 'contacts' %}">Связаться с фермой</a></nav>
+  </div>
+</footer>
+</body>
+</html>

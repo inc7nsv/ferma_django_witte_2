@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page form-page">
+  <a class="back" href="{% url 'home' %}">← Главная</a>
+  <header class="page-head"><h1>{% block heading %}{{ title }}{% endblock %}</h1></header>
+  <form method="post" class="form-card">{% csrf_token %}
+    {{ form.as_div }}
+    {% block next %}{% endblock %}
+    <button class="button">{% block button %}{{ button }}{% endblock %}</button>
+  </form>
+  {% block after %}{% endblock %}
+</section>
+{% endblock %}
